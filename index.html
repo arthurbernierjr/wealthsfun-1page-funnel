@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WealthsFun - Sovereign Wealth Systems</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        background: '#050505',
+                        primary: '#FFFFFF',
+                        secondary: '#9CA3AF',
+                        accent: {
+                            DEFAULT: '#EF4444', // Red-600
+                            hover: '#DC2626',   // Red-700
+                        }
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, #1f2937 1px, transparent 1px), linear-gradient(to bottom, #1f2937 1px, transparent 1px)",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Grid Background */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #EF4444, #F97316); /* Red-500 to Orange-500 */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .step-transition {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+
+        .hidden-step {
+            display: none;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .visible-step {
+            display: flex;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555; 
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col items-center justify-center relative">
+
+    <div class="bg-grid"></div>
+
+    <!-- MAIN CONTAINER -->
+    <main class="w-full max-w-7xl mx-auto px-6 py-12 md:py-20 relative z-10">
+
+        <!-- STEP 1: THE SQUEEZE (HERO) -->
+        <section id="step-1" class="visible-step flex-col items-center text-center max-w-4xl mx-auto min-h-[80vh] justify-center gap-8">
+            
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-gray-800/50 border border-gray-700 rounded-full mb-6 backdrop-blur-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-red-500" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+                <span class="text-sm font-medium text-gray-200 tracking-wide uppercase">Data-Driven Wealth Systems</span>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="text-5xl md:text-7xl font-black tracking-tight leading-tight mb-6">
+                Your Life is the Business. <br class="hidden md:block" />
+                Start Running It Like a <span class="text-gradient">CEO</span>.
+            </h1>
+
+            <!-- Subhead -->
+            <p class="text-xl md:text-2xl text-secondary max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+                Finally revealed: The insider entity structure that allows you to operate your personal life like a Fortune 500 company—erasing bad debt and accessing capital on demand.
+            </p>
+
+            <!-- Form -->
+            <form onsubmit="goToStep(2); return false;" class="flex flex-col md:flex-row gap-4 w-full max-w-lg mx-auto">
+                <input 
+                    type="email" 
+                    required 
+                    placeholder="Enter your best email..." 
+                    class="flex-1 bg-gray-900/80 text-white placeholder-gray-500 border border-gray-700 px-6 py-4 rounded-full focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all"
+                >
+                <button 
+                    type="submit" 
+                    class="bg-accent hover:bg-accent-hover text-white font-bold px-8 py-4 rounded-full transition-all transform hover:scale-105 flex items-center justify-center gap-2 whitespace-nowrap shadow-[0_0_20px_rgba(239,68,68,0.3)] hover:shadow-[0_0_30px_rgba(239,68,68,0.5)]"
+                >
+                    GET THE BLUEPRINT
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+            </form>
+            
+            <p class="mt-4 text-xs text-gray-600">No spam. Unsubscribe anytime. High-value intel only.</p>
+        </section>
+
+
+        <!-- STEP 2: THE INDOCTRINATION (THE LETTER) -->
+        <section id="step-2" class="hidden-step flex-col items-center max-w-3xl mx-auto py-10">
+            
+            <!-- Headline -->
+            <h2 class="text-4xl md:text-6xl font-black text-center mb-12 tracking-tight">
+                They Told You to Budget. <span class="text-gradient">They Lied.</span>
+            </h2>
+
+            <!-- Body -->
+            <div class="prose prose-invert prose-lg md:prose-xl max-w-none text-gray-300 leading-relaxed space-y-6">
+                <p class="font-medium text-white">Dear Friend,</p>
+                <p>
+                    If you are operating your life under your own name, you are walking through a financial battlefield without armor.
+                </p>
+                <p>
+                    The wealthy don't own things. They <span class="text-white font-bold italic">control</span> things.
+                </p>
+                <p>
+                    I discovered the <strong class="text-white">Dual-Entity Protocol</strong>:
+                </p>
+                <ol class="list-decimal pl-6 space-y-2 marker:text-red-500">
+                    <li><strong class="text-white">The Personal Brand Company (PBC)</strong></li>
+                    <li><strong class="text-white">The Business Solutions Company (BSC)</strong></li>
+                </ol>
+                <p>
+                    This is how you stop bleeding cash to the IRS.
+                </p>
+            </div>
+
+            <!-- Visual Flow Chart -->
+            <div class="my-16 w-full p-8 border border-gray-800 bg-gray-900/30 rounded-2xl relative overflow-hidden group">
+                <div class="absolute inset-0 bg-grid opacity-20"></div>
+                
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 font-mono text-sm md:text-base font-bold">
+                    
+                    <!-- Box 1 -->
+                    <div class="px-6 py-4 bg-gray-800 border border-gray-600 rounded-lg text-green-400 shadow-lg text-center w-full md:w-auto">
+                        INCOME
+                    </div>
+                    
+                    <!-- Arrow -->
+                    <svg class="w-6 h-6 text-gray-500 transform rotate-90 md:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    
+                    <!-- Box 2 -->
+                    <div class="px-6 py-4 bg-gray-800 border border-red-900/50 rounded-lg text-red-400 shadow-lg text-center w-full md:w-auto relative">
+                        <span class="absolute -top-3 left-1/2 transform -translate-x-1/2 text-[10px] text-gray-500 bg-black px-2 uppercase tracking-widest">Shield</span>
+                        BSC
+                    </div>
+                    
+                    <!-- Arrow -->
+                    <svg class="w-6 h-6 text-gray-500 transform rotate-90 md:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+
+                    <!-- Box 3 -->
+                    <div class="px-6 py-4 bg-gray-800 border border-blue-900/50 rounded-lg text-blue-400 shadow-lg text-center w-full md:w-auto relative">
+                         <span class="absolute -top-3 left-1/2 transform -translate-x-1/2 text-[10px] text-gray-500 bg-black px-2 uppercase tracking-widest">Image</span>
+                        PBC
+                    </div>
+
+                    <!-- Arrow -->
+                    <svg class="w-6 h-6 text-gray-500 transform rotate-90 md:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+
+                    <!-- Box 4 -->
+                    <div class="px-6 py-4 bg-gray-100 border border-white rounded-lg text-black font-black shadow-[0_0_15px_rgba(255,255,255,0.2)] text-center w-full md:w-auto">
+                        WEALTH
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <button onclick="goToStep(3)" class="bg-accent hover:bg-accent-hover text-white font-bold px-10 py-5 rounded-full transition-all transform hover:scale-105 shadow-[0_0_20px_rgba(239,68,68,0.3)] text-lg tracking-wide">
+                WATCH THE STRATEGY VIDEO
+            </button>
+
+        </section>
+
+
+        <!-- STEP 3: THE SALES PAGE (THE OFFER) -->
+        <section id="step-3" class="hidden-step flex-col items-center w-full max-w-6xl mx-auto py-10 text-center">
+            
+            <h2 class="text-4xl md:text-6xl font-black mb-6">
+                The Sovereign Wealth Systems <br/><span class="text-gradient">Mentorship</span>
+            </h2>
+            
+            <p class="text-xl md:text-2xl text-secondary max-w-3xl mx-auto mb-16">
+                Give me 90 days, and I will build you a wealth machine that operates on autopilot.
+            </p>
+
+            <!-- The Stack (3-Column Grid) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 w-full mb-16">
+                
+                <!-- Item 1 -->
+                <div class="bg-gray-900/40 border border-gray-800 p-8 rounded-3xl backdrop-blur-sm hover:border-red-500/30 transition-colors group">
+                    <div class="h-12 w-12 bg-gray-800 rounded-full flex items-center justify-center mb-6 mx-auto group-hover:bg-red-500/20 group-hover:text-red-500 transition-all">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-white">Entity Structuring</h3>
+                    <p class="text-gray-400">Full PBC + BSC Setup.</p>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="bg-gray-900/40 border border-gray-800 p-8 rounded-3xl backdrop-blur-sm hover:border-red-500/30 transition-colors group relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-b from-red-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="relative z-10">
+                        <div class="h-12 w-12 bg-gray-800 rounded-full flex items-center justify-center mb-6 mx-auto group-hover:bg-red-500/20 group-hover:text-red-500 transition-all">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-white">Credit Mastery</h3>
+                        <p class="text-gray-400">Access $50k-$100k in 0% Funding.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="bg-gray-900/40 border border-gray-800 p-8 rounded-3xl backdrop-blur-sm hover:border-red-500/30 transition-colors group">
+                    <div class="h-12 w-12 bg-gray-800 rounded-full flex items-center justify-center mb-6 mx-auto group-hover:bg-red-500/20 group-hover:text-red-500 transition-all">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-white">The War Room</h3>
+                    <p class="text-gray-400">Weekly Strategy Calls with AJ.</p>
+                </div>
+            </div>
+
+            <!-- Price & CTA -->
+            <div class="flex flex-col items-center gap-6">
+                <div class="space-y-2">
+                    <p class="text-gray-500 text-lg line-through decoration-red-500/50 decoration-2">Total Value: $17,000</p>
+                    <p class="text-3xl md:text-4xl font-bold text-white">
+                        Investment: <span class="text-green-400">Apply Now</span>
+                    </p>
+                </div>
+                
+                <button onclick="alert('Redirect to Application Form (Demo)')" class="bg-accent hover:bg-accent-hover text-white font-black text-xl px-12 py-6 rounded-full transition-all transform hover:scale-105 shadow-[0_0_30px_rgba(239,68,68,0.4)] mt-4">
+                    APPLY FOR MENTORSHIP
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        function goToStep(stepNumber) {
+            // Hide all steps
+            document.querySelectorAll('section[id^="step-"]').forEach(el => {
+                el.classList.remove('visible-step');
+                el.classList.add('hidden-step');
+            });
+
+            // Show target step
+            const target = document.getElementById(`step-${stepNumber}`);
+            if (target) {
+                target.classList.remove('hidden-step');
+                // Small delay to allow display:flex to apply before opacity transition
+                setTimeout(() => {
+                    target.classList.add('visible-step');
+                }, 10);
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
+
